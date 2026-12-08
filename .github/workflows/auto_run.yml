@@ -4,12 +4,12 @@ on:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
-
+permissions:
+  contents: write
+  
 jobs:
   pipeline:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write  
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
