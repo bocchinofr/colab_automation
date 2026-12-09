@@ -2,7 +2,7 @@ name: Full Intraday Pipeline (Finviz → Intraday → Aggregation → Drive)
 
 on:
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 8 * * *'
   workflow_dispatch:
   
 jobs:
