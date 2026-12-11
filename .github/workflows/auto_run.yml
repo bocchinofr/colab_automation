@@ -121,3 +121,4 @@ jobs:
           git add output/_READY.txt
           git commit -m "ready flag" || echo "no changes"
           git push
+# Pianificazione ri-registrata 2026-12-11: cron 17 8 UTC = 09:17 CET
