@@ -21,7 +21,8 @@ try:
     df = pd.read_excel(input_path)
     print(f"✅ File caricato: {len(df)} righe")
 except FileNotFoundError:
-    raise FileNotFoundError(f"❌ File non trovato: {input_path}")
+    print(f"⚠️ File intraday D2 non trovato ({input_path}): nessuna aggregazione D2 da fare, salto lo step senza errore.")
+    exit(0)
 
 # Standardizza nomi colonne
 #df.columns = [c[0].upper() + c[1:].lower() if isinstance(c, str) else c for c in df.columns]
