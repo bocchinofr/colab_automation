@@ -73,8 +73,8 @@ else:
     print(f"⚠️ File gappers non trovato: {gappers_file}")
 
 if df_gainers.empty and df_gappers.empty:
-    print("❌ Nessun file trovato. Uscita.")
-    exit(1)
+    print("⚠️ Nessun file D1 di ieri trovato: niente da recuperare, salto lo step D2 senza errore.")
+    exit(0)
 
 # ------------------------
 # 🔀 Unifica e deduplica
