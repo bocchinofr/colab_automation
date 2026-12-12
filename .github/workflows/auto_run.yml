@@ -1,8 +1,6 @@
 name: Full Intraday Pipeline (Finviz → Intraday → Aggregation → Drive)
 
 on:
-  schedule:
-    - cron: '17 8 * * *'
   workflow_dispatch:
   
 jobs:
@@ -121,4 +119,4 @@ jobs:
           git add output/_READY.txt
           git commit -m "ready flag" || echo "no changes"
           git push
-# Pianificazione ri-registrata 2026-12-11: cron 17 8 UTC = 09:17 CET
+# Avvio da trigger Apps Script giornaliero 09:17 Europe/Rome (schedule GitHub rimosso 2026-12-12: partiva con ~17h di ritardo)
