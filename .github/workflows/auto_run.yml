@@ -6,7 +6,7 @@ on:
       is_retry:
         description: 'Retry automatico dopo un fallimento'
         type: boolean
-                default: false
+        default: false
   
 jobs:
   pipeline:
