@@ -4,6 +4,7 @@ import yfinance as yf
 import pandas as pd
 from datetime import datetime
 import os
+import time
 
 # 📂 Cartella di output
 output_dir = "output"
@@ -25,7 +26,18 @@ filters_dict = {
 # 🔹 Screener tecnico (necessario per colonna Gap)
 technical = Technical()
 technical.set_filter(filters_dict=filters_dict)
-df_screen = technical.screener_view()
+# 🔁 Retry se Finviz blocca la richiesta (Cloudflare/rate limit sugli IP condivisi dei runner)
+df_screen = None
+for tentativo in range(1, 4):
+    try:
+        df_screen = technical.screener_view()
+        break
+    except Exception as e:
+        print(f"⚠️ Tentativo {tentativo}/3 fallito: {e}")
+        if tentativo == 3:
+            raise
+        print("⏳ Aspetto 45 secondi e riprovo...")
+        time.sleep(45)
 
 # ════════════════════════════════════════════════════════════
 # 🩹 WORKAROUND TEMPORANEO — bug libreria finvizfinance 1.3.0
